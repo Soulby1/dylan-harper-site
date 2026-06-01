@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dylan Harper — CS Student & Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --surface2: #1c1c1c;
+    --accent: #e8ff47;
+    --accent2: #ff6b35;
+    --text: #f0ede4;
+    --muted: #888;
+    --border: #2a2a2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lora', serif;
+    font-size: 17px;
+    line-height: 1.7;
+    cursor: none;
+  }
+
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.12s ease;
+    mix-blend-mode: difference;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 3rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+
+  nav a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: -1rem;
+    transform: translateY(-50%);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(8rem, 22vw, 22rem);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(232,255,71,0.07);
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+
+  @keyframes drift {
+    from { transform: translateY(-50%) translateX(0); }
+    to   { transform: translateY(-50%) translateX(2rem); }
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 2rem; height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--text);
+    margin-bottom: 2rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+    font-family: 'Lora', serif;
+    font-weight: 400;
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-desc {
+    max-width: 480px;
+    color: var(--muted);
+    font-size: 1rem;
+    font-family: 'DM Mono', monospace;
+    line-height: 1.6;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.9rem 2rem;
+    border-radius: 2px;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0a;
+    font-weight: 500;
+  }
+
+  .btn-primary:hover { background: #fff; }
+
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* SECTIONS */
+  section { padding: 7rem 3rem; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent2);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 5rem;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 3rem;
+    color: var(--text);
+  }
+
+  h2 span { color: var(--accent); }
+
+  /* ABOUT */
+  #about { background: var(--surface); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: #b0ad9f;
+    margin-bottom: 1.2rem;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .stat {
+    border-left: 2px solid var(--accent);
+    padding-left: 1rem;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2.2rem;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-top: 0.3rem;
+  }
+
+  .skills-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .skill-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(232,255,71,0.05);
+  }
+
+  /* CAREER */
+  #career { background: var(--bg); }
+
+  .timeline { position: relative; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    padding-left: 2.5rem;
+    position: relative;
+    margin-bottom: 3.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 0.5rem;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--accent);
+  }
+
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-role {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-org {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+
+  .timeline-desc {
+    color: #9a978e;
+    font-size: 0.95rem;
+    max-width: 600px;
+  }
+
+  .tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 0.2rem 0.6rem;
+    background: var(--surface2);
+    color: var(--muted);
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--surface); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+    text-decoration: none;
+    display: block;
+    color: var(--text);
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(232,255,71,0.04) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .project-card:hover::after { opacity: 1; }
+
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: 0.6rem;
+    color: var(--text);
+  }
+
+  .project-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .project-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+
+  .project-link::after { content: '→'; }
+
+  /* CONTACT */
+  #contact { background: var(--bg); }
+
+  .contact-inner {
+    max-width: 720px;
+  }
+
+  .contact-inner p {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+    font-family: 'DM Mono', monospace;
+    line-height: 1.7;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    text-decoration: none;
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 1.4rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .contact-link:hover {
+    color: var(--accent);
+    padding-left: 0.5rem;
+  }
+
+  .contact-link .cl-icon {
+    font-size: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    min-width: 80px;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero > * {
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-tag { animation-delay: 0.1s; }
+  h1 { animation-delay: 0.2s; }
+  .hero-desc { animation-delay: 0.35s; }
+  .hero-ctas { animation-delay: 0.45s; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { gap: 1rem; }
+    .hero { padding: 0 1.5rem 4rem; }
+    section { padding: 5rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<nav>
+  <a class="nav-logo" href="#">DH</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#career">Career</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-text" aria-hidden="true">DYLAN</div>
+  <div class="hero-tag">Available for internships · 2025</div>
+  <h1>Dylan<br><em>Harper</em></h1>
+  <div class="hero-desc">
+    CS student · full-stack builder · ML enthusiast<br>
+    currently studying at MIT, shipping things that matter.
+  </div>
+  <div class="hero-ctas">
+    <a class="btn btn-primary" href="#projects">View my work</a>
+    <a class="btn btn-ghost" href="#contact">Get in touch</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 — Who I am</div>
+  <h2>Builder.<br><span>Thinker. Maker.</span></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a junior at MIT studying Computer Science, focused on machine learning and distributed systems. I've always been drawn to hard problems — the kind where good engineering actually changes how people live.</p>
+      <p>I care about building things that work at scale and for everyone. Outside the lab, I play competitive chess, lift weights, and spend way too much time tinkering with side projects.</p>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">3.9</div>
+          <div class="stat-label">GPA</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">12+</div>
+          <div class="stat-label">Projects shipped</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2×</div>
+          <div class="stat-label">Hackathon winner</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">GitHub commits</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.2rem;">Tech I work with</p>
+      <div class="skills-cloud">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Next.js</span>
+        <span class="skill-tag">PyTorch</span>
+        <span class="skill-tag">TensorFlow</span>
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">AWS</span>
+        <span class="skill-tag">GraphQL</span>
+        <span class="skill-tag">Rust</span>
+        <span class="skill-tag">C++</span>
+        <span class="skill-tag">Linux</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">Redis</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER -->
+<section id="career">
+  <div class="section-label">02 — Where I've been</div>
+  <h2>My professional<br><span>journey.</span></h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-date">Summer 2024</div>
+      <div class="timeline-role">Software Engineering Intern</div>
+      <div class="timeline-org">Stripe — San Francisco, CA</div>
+      <div class="timeline-desc">Built a fraud detection pipeline using gradient boosting models that reduced false positives by 18%. Shipped two features to production used by 40,000+ merchants.</div>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">ML</span>
+        <span class="tag">Kafka</span>
+        <span class="tag">Distributed systems</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Spring 2024</div>
+      <div class="timeline-role">Undergraduate Researcher</div>
+      <div class="timeline-org">MIT CSAIL — Cambridge, MA</div>
+      <div class="timeline-desc">Contributing to the Human–AI Interaction lab under Prof. Leilani Gilpin. Research focuses on explainability in neural networks applied to medical imaging datasets.</div>
+      <div class="tags">
+        <span class="tag">XAI</span>
+        <span class="tag">PyTorch</span>
+        <span class="tag">Medical imaging</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Summer 2023</div>
+      <div class="timeline-role">Full-Stack Engineering Intern</div>
+      <div class="timeline-org">Andela — Remote / Lagos</div>
+      <div class="timeline-desc">Developed internal tooling for talent matching using NLP-based skill extraction. Reduced recruiter review time by 30% across a team of 200+.</div>
+      <div class="tags">
+        <span class="tag">React</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">NLP</span>
+        <span class="tag">PostgreSQL</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2022 – Present</div>
+      <div class="timeline-role">Bachelor of Science, Computer Science</div>
+      <div class="timeline-org">Massachusetts Institute of Technology</div>
+      <div class="timeline-desc">Concentrating in AI/ML and systems. TA for 6.009 (Fundamentals of Programming) and organizer of MIT Africa Tech Summit 2024.</div>
+      <div class="tags">
+        <span class="tag">AI/ML</span>
+        <span class="tag">Systems</span>
+        <span class="tag">Theory</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">03 — What I've built</div>
+  <h2>Selected<br><span>projects.</span></h2>
+  <div class="projects-grid">
+
+    <a class="project-card" href="#projects">
+      <div class="project-num">001</div>
+      <div class="project-title">TerraML</div>
+      <div class="project-desc">A lightweight Python library for training geospatial ML models on satellite imagery. Used by 3 NGOs for crop yield prediction in West Africa.</div>
+      <div class="tags" style="margin-bottom:1.2rem;">
+        <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">GDAL</span>
+      </div>
+      <div class="project-link">View on GitHub</div>
+    </a>
+
+    <a class="project-card" href="#projects">
+      <div class="project-num">002</div>
+      <div class="project-title">Kaalan</div>
+      <div class="project-desc">An e-learning platform for K-12 students in Senegal, featuring offline-first progressive web app capabilities and Wolof language support.</div>
+      <div class="tags" style="margin-bottom:1.2rem;">
+        <span class="tag">Next.js</span><span class="tag">PWA</span><span class="tag">i18n</span>
+      </div>
+      <div class="project-link">Live demo</div>
+    </a>
+
+    <a class="project-card" href="#projects">
+      <div class="project-num">003</div>
+      <div class="project-title">ChessBoard.io</div>
+      <div class="project-desc">Real-time multiplayer chess with an integrated AI opponent powered by Stockfish via WebAssembly. 1,200+ active monthly users.</div>
+      <div class="tags" style="margin-bottom:1.2rem;">
+        <span class="tag">React</span><span class="tag">WebSockets</span><span class="tag">WASM</span>
+      </div>
+      <div class="project-link">Try it live</div>
+    </a>
+
+    <a class="project-card" href="#projects">
+      <div class="project-num">004</div>
+      <div class="project-title">ResumeGPT</div>
+      <div class="project-desc">CLI tool that critiques resumes and suggests improvements using LLM-powered analysis. Built during a 24-hr hackathon. Won 2nd place at HackMIT 2023.</div>
+      <div class="tags" style="margin-bottom:1.2rem;">
+        <span class="tag">Python</span><span class="tag">OpenAI API</span><span class="tag">CLI</span>
+      </div>
+      <div class="project-link">View project</div>
+    </a>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">04 — Let's talk</div>
+  <h2>Say<br><span>hello.</span></h2>
+  <div class="contact-inner">
+    <p>I'm always open to conversations about internships, research collaborations, open-source projects, or just a good chat about tech and Africa's future. Drop me a line.</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:dylan@mit.edu">
+        <span class="cl-icon">Email</span>
+        dylan@mit.edu
+      </a>
+      <a class="contact-link" href="https://linkedin.com/in/dylan-diallo" target="_blank" rel="noopener">
+        <span class="cl-icon">LinkedIn</span>
+        linkedin.com/in/dylan-diallo
+      </a>
+      <a class="contact-link" href="https://github.com/dylan-d" target="_blank" rel="noopener">
+        <span class="cl-icon">GitHub</span>
+        github.com/dylan-d
+      </a>
+      <a class="contact-link" href="https://twitter.com/dylan_builds" target="_blank" rel="noopener">
+        <span class="cl-icon">Twitter</span>
+        @dylan_builds
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Dylan Harper · Built with care</p>
+  <p>Hosted on GitHub Pages</p>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = (mx - 6) + 'px';
+    cursor.style.top  = (my - 6) + 'px';
+  });
+
+  (function animRing() {
+    rx += (mx - rx - 18) * 0.18;
+    ry += (my - ry - 18) * 0.18;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2.5)';
+      ring.style.transform = 'scale(1.4)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      ring.style.transform = 'scale(1)';
+    });
+  });
+</script>
+</body>
+</html>
